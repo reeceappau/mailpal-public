@@ -30,9 +30,24 @@ A web application that integrates Gmail API and AWS Bedrock (Claude) to provide 
 - ✅ Pagination with "Load More" functionality
 - ✅ Error handling and loading states
 
+### Week 3: COMPLETE
+- ✅ Email thread view with full conversation history
+- ✅ Thread detail page with message navigation
+- ✅ Gmail thread API endpoint
+- ✅ AI reply generation using AWS Bedrock (Claude Sonnet)
+- ✅ Context-aware replies based on email thread history
+- ✅ Reply display with regeneration option
+
+### Week 4: COMPLETE
+- ✅ Smart placeholders system
+- ✅ Placeholder parser utility (`parseTextWithPlaceholders`)
+- ✅ Interactive placeholder chips (color-coded by type)
+- ✅ Click-to-edit functionality with inline editing
+- ✅ Date resolution (e.g., "tomorrow" → actual date)
+- ✅ Copy to clipboard with automatic placeholder resolution
+- ✅ Support for DATE, TIME, NAME, LOCATION placeholder types
+
 ### Upcoming Weeks
-- Week 3: Email thread view & AI reply generation
-- Week 4: Smart placeholders system
 - Week 5: Reply refinement & send functionality
 - Week 6: Polish, testing, and deployment
 
@@ -99,45 +114,65 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 /src
   /app
     /api
-      /auth/[...nextauth]    # NextAuth.js API routes
-      /gmail/messages        # Gmail API endpoint for fetching messages
-    /inbox                   # Inbox page (protected) with MessageList component
-    /login                   # Login page
-    page.tsx                 # Landing page
+      /auth/[...nextauth]         # NextAuth.js API routes
+      /gmail
+        /messages                 # Gmail API endpoint for fetching messages
+        /thread                   # Gmail API endpoint for fetching thread details
+      /ai
+        /generate-reply           # AI reply generation endpoint (AWS Bedrock)
+    /inbox
+      MessageList.tsx             # Email list component
+      page.tsx                    # Inbox page (protected)
+      /[threadId]
+        page.tsx                  # Thread detail page
+        ReplyGenerator.tsx        # AI reply generator component
+    /login                        # Login page
+    page.tsx                      # Landing page
+  /components
+    PlaceholderChip.tsx           # Interactive placeholder chip component
+  /lib
+    bedrock.ts                    # AWS Bedrock integration utilities
+    placeholders.ts               # Placeholder parsing and resolution utilities
   /types
-    next-auth.d.ts          # TypeScript types for NextAuth
-    gmail.ts                # TypeScript types for Gmail messages
-  auth.ts                   # NextAuth.js configuration
-  middleware.ts             # Route protection middleware
+    next-auth.d.ts                # TypeScript types for NextAuth
+    gmail.ts                      # TypeScript types for Gmail messages and threads
+  auth.ts                         # NextAuth.js configuration
+  middleware.ts                   # Route protection middleware
 ```
 
-## Features (Planned)
+## Features
 
 1. **Google OAuth Authentication** ✅
    - Secure login with Gmail account
    - Access to Gmail API with proper scopes
 
-2. **Email Management** ✅ (Week 2)
+2. **Email Management** ✅
    - View inbox with sender, subject, date, and snippet
    - Unread status indicators
    - Pagination with "Load More"
-   - Read full email threads with context (Week 3)
+   - Read full email threads with conversation history
+   - Click through to view complete thread details
 
-3. **AI Reply Generation** (Week 3)
-   - Context-aware replies using AWS Bedrock
-   - Based on email thread history
+3. **AI Reply Generation** ✅
+   - Context-aware replies using AWS Bedrock (Claude Sonnet)
+   - Based on entire email thread history
+   - Professional tone and appropriate content
+   - Regenerate option for alternative replies
 
-4. **Smart Placeholders** (Week 4)
-   - Interactive placeholders: `[DATE:tomorrow]`, `[NAME:John]`
-   - Click-to-edit functionality
-   - Visual distinction with colored chips
+4. **Smart Placeholders** ✅
+   - Interactive placeholders: `[DATE:tomorrow]`, `[TIME:2pm]`, `[NAME:John]`, `[LOCATION:office]`
+   - Click-to-edit functionality with inline editing
+   - Color-coded chips (blue=DATE, purple=TIME, green=NAME, orange=LOCATION)
+   - Smart date resolution (e.g., "tomorrow" → actual date)
+   - Copy to clipboard with automatic placeholder resolution
+   - Keyboard shortcuts (Enter to save, Escape to cancel)
 
-5. **Natural Language Refinements** (Week 5)
+5. **Natural Language Refinements** (Upcoming - Week 5)
    - "Make it more formal"
    - "Add a meeting request"
    - Regenerate with user feedback
 
-6. **Send Emails** (Week 5)
+6. **Send Emails** (Upcoming - Week 5)
    - Send replies through Gmail API
    - Preview before sending
 
@@ -145,10 +180,39 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 - **Week 1**: Foundation & Authentication ✅
 - **Week 2**: Gmail Integration (Inbox) ✅
-- **Week 3**: Email Threads & AI Generation
-- **Week 4**: Smart Placeholders
-- **Week 5**: Refinement & Send
+- **Week 3**: Email Threads & AI Generation ✅
+- **Week 4**: Smart Placeholders ✅
+- **Week 5**: Refinement & Send (In Progress)
 - **Week 6**: Polish & Deploy
+
+## How Smart Placeholders Work
+
+The smart placeholders system allows users to easily customize AI-generated email replies:
+
+### Placeholder Types
+- **DATE** (Blue): `[DATE:tomorrow]`, `[DATE:next Monday]`, `[DATE:December 15]`
+- **TIME** (Purple): `[TIME:2pm]`, `[TIME:3:30pm]`
+- **NAME** (Green): `[NAME:John]`, `[NAME:Sarah]`
+- **LOCATION** (Orange): `[LOCATION:conference room]`, `[LOCATION:our office]`
+
+### How It Works
+1. **Generation**: Claude generates replies with placeholders in the format `[TYPE:value]`
+2. **Parsing**: The `parseTextWithPlaceholders()` utility parses the text and identifies placeholders
+3. **Display**: Placeholders are rendered as color-coded, clickable chips
+4. **Editing**: Click any chip to edit its value inline
+5. **Resolution**: When copying to clipboard, placeholders are automatically resolved:
+   - `[DATE:tomorrow]` → "Tuesday, December 10, 2025"
+   - `[DATE:next Monday]` → "Monday, December 16, 2025"
+   - Other placeholders → their edited values
+
+### Example
+```
+Original AI reply:
+"I'll send the report by [DATE:tomorrow] and we can meet at [TIME:2pm] in [LOCATION:the office]."
+
+After clicking "Copy to Clipboard":
+"I'll send the report by Tuesday, December 10, 2025 and we can meet at 2pm in the office."
+```
 
 ## Resources
 
@@ -171,6 +235,21 @@ http://localhost:3000/api/auth/callback/google
 
 ### "This app isn't verified" warning
 Normal for development. Click "Advanced" → "Go to [app name] (unsafe)" to proceed.
+
+### AI Reply Generation Errors
+- Ensure your AWS credentials have access to Bedrock
+- Verify the Claude model (Sonnet) is enabled in your AWS region
+- Check that `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` are set in `.env.local`
+
+### Port 3000 Already in Use
+Kill the existing process:
+```bash
+lsof -ti:3000 | xargs kill -9
+```
+or
+```bash
+npm run dev -- -p 3001  # Use a different port
+```
 
 ## License
 

@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { GmailMessage, GmailMessagesResponse } from '@/types/gmail';
 import { Mail, Loader2, AlertCircle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function MessageList() {
+  const router = useRouter();
   const [messages, setMessages] = useState<GmailMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -128,7 +130,8 @@ export default function MessageList() {
           return (
             <div
               key={message.id}
-              className={`border-b p-4 transition-colors hover:bg-gray-50 ${
+              onClick={() => router.push(`/inbox/${message.threadId}`)}
+              className={`border-b p-4 transition-colors hover:bg-gray-50 cursor-pointer ${
                 index === messages.length - 1 ? 'border-b-0' : ''
               }`}
             >
