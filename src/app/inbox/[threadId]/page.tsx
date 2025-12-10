@@ -174,7 +174,7 @@ export default function ThreadPage() {
         </div>
 
         {/* AI Reply Generation */}
-        <ReplyGenerator messages={thread.messages} />
+        <ReplyGenerator messages={thread.messages} threadId={threadId} />
       </div>
     </div>
   );

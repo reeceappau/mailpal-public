@@ -30,3 +30,18 @@ export interface GmailThread {
   messages: GmailThreadMessage[];
   subject: string;
 }
+
+// Send email request/response types
+export interface SendEmailRequest {
+  threadId: string;
+  to: string;
+  subject: string;
+  body: string;
+  threadMessages?: GmailThreadMessage[];
+}
+
+export interface SendEmailResponse {
+  success: boolean;
+  messageId?: string;
+  threadId?: string;
+}
