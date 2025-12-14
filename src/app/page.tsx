@@ -9,7 +9,7 @@ export default function Home() {
         <div className="mb-8 flex justify-center">
           <div className="flex h-24 w-24 items-center justify-center rounded-2xl shadow-lg">
             <Image
-              src="/logo.jpeg"
+              src="/logo.jpg"
               alt="MailPal Logo"
               width={96}
               height={96}
