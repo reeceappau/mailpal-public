@@ -1,133 +1,61 @@
 # MailPal
 
-**AI-Powered Email Assistant**
+**AI-Powered Email Assistant for Smart Email Management**
 
-MailPal is a smart email client that integrates Gmail API and AWS Bedrock (Claude) to provide AI-generated email replies with interactive placeholders and natural language refinements.
+A modern email client that integrates Gmail API with Claude AI to provide intelligent email replies featuring interactive placeholders and natural language refinements.
+
+## Overview
+
+MailPal streamlines email communication by leveraging artificial intelligence to generate contextual responses. The application analyzes email threads and produces appropriate replies with customizable placeholders, allowing users to quickly personalize and send professional emails.
 
 ## Tech Stack
 
-- **Frontend & Backend**: Next.js 14 with App Router
+- **Framework**: Next.js 14 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **Authentication**: NextAuth.js v5 with Google OAuth
 - **APIs**: Gmail API, AWS Bedrock (Claude Sonnet)
-- **Deployment**: Railway (Docker)
+- **Deployment**: Docker, Railway
 - **Icons**: Lucide React
 
-## Project Status
+## Key Features
 
-### Week 1: COMPLETE
-- ✅ Next.js 14 project initialized with TypeScript and Tailwind CSS
-- ✅ NextAuth.js configured with Google OAuth
-- ✅ Login page and authentication flow
-- ✅ Protected routes with middleware
-- ✅ Home page and basic UI structure
-- ✅ Environment variables template
+### 1. Gmail Integration
+- OAuth 2.0 authentication with Google
+- Read and send emails through Gmail API
+- Thread-based conversation view
+- Unread status indicators and pagination
 
-### Week 2: COMPLETE
-- ✅ Gmail API integration
-- ✅ Inbox view displaying emails
-- ✅ Email list with sender, subject, date, and snippet
-- ✅ Unread status indicators
-- ✅ Pagination with "Load More" functionality
-- ✅ Error handling and loading states
+### 2. AI-Powered Reply Generation
+- Context-aware replies using Claude AI (AWS Bedrock)
+- Analyzes entire email thread for appropriate responses
+- Regeneration capability for alternative suggestions
 
-### Week 3: COMPLETE
-- ✅ Email thread view with full conversation history
-- ✅ Thread detail page with message navigation
-- ✅ Gmail thread API endpoint
-- ✅ AI reply generation using AWS Bedrock (Claude Sonnet)
-- ✅ Context-aware replies based on email thread history
-- ✅ Reply display with regeneration option
+### 3. Smart Placeholder System
+Interactive placeholders enable quick personalization:
+- **DATE** (Blue): `[DATE:tomorrow]`, `[DATE:next Monday]`
+- **TIME** (Purple): `[TIME:2pm]`, `[TIME:3:30pm]`
+- **NAME** (Green): `[NAME:John]`, `[NAME:Sarah]`
+- **LOCATION** (Orange): `[LOCATION:conference room]`
 
-### Week 4: COMPLETE
-- ✅ Smart placeholders system
-- ✅ Placeholder parser utility (`parseTextWithPlaceholders`)
-- ✅ Interactive placeholder chips (color-coded by type)
-- ✅ Click-to-edit functionality with inline editing
-- ✅ Date resolution (e.g., "tomorrow" → actual date)
-- ✅ Copy to clipboard with automatic placeholder resolution
-- ✅ Support for DATE, TIME, NAME, LOCATION placeholder types
+Features:
+- Click-to-edit inline functionality
+- Intelligent date resolution
+- Color-coded visual indicators
+- Automatic resolution when sending
 
-### Week 5: COMPLETE
-- ✅ Natural language reply refinement using AI
-- ✅ Refinement API endpoint (`/api/ai/refine-reply`)
-- ✅ Interactive refinement input with examples ("make it more formal", "add a meeting request")
-- ✅ Gmail send integration with proper threading
-- ✅ Send API endpoint (`/api/gmail/send`)
-- ✅ Email preview modal before sending
-- ✅ RFC 2822 email formatting utilities
-- ✅ Automatic placeholder resolution when sending
-- ✅ Success confirmation after sending
+### 4. Natural Language Refinement
+Modify AI-generated replies using simple instructions:
+- "Make it more formal"
+- "Add a meeting request for next week"
+- "Make it shorter"
+- Preserves placeholder formatting during refinement
 
-### Upcoming Weeks
-- Week 6: Polish, testing, and deployment
-
-## Getting Started
-
-### Prerequisites
-
-**For Local Development:**
-- Node.js 20+ and npm
-- Google Cloud account
-- AWS account with Bedrock access
-
-**For Production Deployment:**
-- Docker installed (for local testing)
-- Railway account (free tier available)
-- GitHub account (for automatic deployments)
-
-### 1. Clone and Install
-
-```bash
-cd /path/to/project
-npm install
-```
-
-### 2. Set Up Google OAuth
-
-Follow the detailed guide in [GOOGLE_OAUTH_SETUP.md](./GOOGLE_OAUTH_SETUP.md) to:
-1. Create a Google Cloud project
-2. Enable Gmail API
-3. Configure OAuth consent screen
-4. Create OAuth 2.0 credentials
-
-### 3. Configure Environment Variables
-
-Copy the example file and fill in your credentials:
-
-```bash
-cp .env.example .env.local
-```
-
-Edit `.env.local` with your values:
-
-```env
-# Generate this with: openssl rand -base64 32
-NEXTAUTH_SECRET=your-generated-secret
-
-NEXTAUTH_URL=http://localhost:3000
-
-# Trust host for local development (required for NextAuth v5)
-AUTH_TRUST_HOST=true
-
-# From Google Cloud Console
-GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=your-client-secret
-
-# From AWS IAM
-AWS_REGION=us-east-1
-AWS_ACCESS_KEY_ID=your-aws-access-key
-AWS_SECRET_ACCESS_KEY=your-aws-secret-key
-```
-
-### 4. Run Development Server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+### 5. Email Sending
+- RFC 2822 compliant email formatting
+- Proper email threading and reply headers
+- Preview modal before sending
+- Automatic placeholder resolution
 
 ## Project Structure
 
@@ -135,236 +63,162 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 /src
   /app
     /api
-      /auth/[...nextauth]         # NextAuth.js API routes
-      /gmail
-        /messages                 # Gmail API endpoint for fetching messages
-        /thread                   # Gmail API endpoint for fetching thread details
-        /send                     # Gmail API endpoint for sending replies
-      /ai
-        /generate-reply           # AI reply generation endpoint (AWS Bedrock)
-        /refine-reply             # AI reply refinement endpoint (AWS Bedrock)
+      /auth/[...nextauth]     # Authentication endpoints
+      /gmail                   # Gmail API integration
+        /messages              # Fetch inbox messages
+        /thread                # Fetch thread details
+        /send                  # Send email replies
+      /ai                      # AI integration
+        /generate-reply        # Generate AI responses
+        /refine-reply          # Refine with natural language
     /inbox
-      MessageList.tsx             # Email list component
-      page.tsx                    # Inbox page (protected)
+      MessageList.tsx          # Email list component
+      page.tsx                 # Main inbox view
       /[threadId]
-        page.tsx                  # Thread detail page
-        ReplyGenerator.tsx        # AI reply generator component with refinement
-    /login                        # Login page
-    page.tsx                      # Landing page
+        page.tsx               # Thread detail view
+        ReplyGenerator.tsx     # AI reply interface
+    /login                     # Authentication page
+    page.tsx                   # Landing page
   /components
-    PlaceholderChip.tsx           # Interactive placeholder chip component
-    SendPreviewModal.tsx          # Email preview and send confirmation modal
+    PlaceholderChip.tsx        # Interactive placeholder component
+    SendPreviewModal.tsx       # Email preview modal
   /lib
-    bedrock.ts                    # AWS Bedrock integration utilities
-    placeholders.ts               # Placeholder parsing and resolution utilities
-    email-utils.ts                # Email formatting and RFC 2822 utilities
+    bedrock.ts                 # AWS Bedrock integration
+    placeholders.ts            # Placeholder utilities
+    email-utils.ts             # Email formatting utilities
   /types
-    next-auth.d.ts                # TypeScript types for NextAuth
-    gmail.ts                      # TypeScript types for Gmail messages and threads
-  auth.ts                         # NextAuth.js configuration
-  middleware.ts                   # Route protection middleware
+    next-auth.d.ts            # NextAuth type definitions
+    gmail.ts                   # Gmail type definitions
+  auth.ts                      # NextAuth configuration
+  middleware.ts                # Route protection
 ```
 
-## Features
+## Installation
 
-1. **Google OAuth Authentication** ✅
-   - Secure login with Gmail account
-   - Access to Gmail API with proper scopes
+### Prerequisites
+- Node.js 20+
+- Google Cloud account with Gmail API access
+- AWS account with Bedrock access
+- Docker (for production deployment)
 
-2. **Email Management** ✅
-   - View inbox with sender, subject, date, and snippet
-   - Unread status indicators
-   - Pagination with "Load More"
-   - Read full email threads with conversation history
-   - Click through to view complete thread details
+### Setup
 
-3. **AI Reply Generation** ✅
-   - Context-aware replies using AWS Bedrock (Claude Sonnet)
-   - Based on entire email thread history
-   - Professional tone and appropriate content
-   - Regenerate option for alternative replies
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd mailpal
+   npm install
+   ```
 
-4. **Smart Placeholders** ✅
-   - Interactive placeholders: `[DATE:tomorrow]`, `[TIME:2pm]`, `[NAME:John]`, `[LOCATION:office]`
-   - Click-to-edit functionality with inline editing
-   - Color-coded chips (blue=DATE, purple=TIME, green=NAME, orange=LOCATION)
-   - Smart date resolution (e.g., "tomorrow" → actual date)
-   - Copy to clipboard with automatic placeholder resolution
-   - Keyboard shortcuts (Enter to save, Escape to cancel)
+2. **Configure Google OAuth**
+   - Create project in Google Cloud Console
+   - Enable Gmail API
+   - Create OAuth 2.0 credentials with these scopes:
+     - `https://www.googleapis.com/auth/gmail.readonly`
+     - `https://www.googleapis.com/auth/gmail.send`
+     - `https://www.googleapis.com/auth/userinfo.email`
+     - `https://www.googleapis.com/auth/userinfo.profile`
+   - Add authorized redirect URI: `http://localhost:3000/api/auth/callback/google`
 
-5. **Natural Language Refinements** ✅
-   - AI-powered reply refinement with natural language instructions
-   - Examples: "Make it more formal", "Add a meeting request", "Make it shorter"
-   - Preserves existing placeholders during refinement
-   - Interactive refinement input with toggle visibility
-   - Seamless integration with reply generator
+3. **Configure AWS Bedrock**
+   - Create IAM user with Bedrock access
+   - Enable Claude Sonnet model in your region
+   - Note access key and secret key
 
-6. **Send Emails** ✅
-   - Send replies through Gmail API with proper threading
-   - Preview modal before sending with to/subject/body preview
-   - RFC 2822 email formatting
-   - Automatic placeholder resolution when sending
-   - Success confirmation with visual feedback
-   - Proper Reply-To headers and In-Reply-To references
+4. **Environment Variables**
 
-## Development Timeline
+   Create `.env.local`:
+   ```env
+   # NextAuth
+   NEXTAUTH_SECRET=<generate with: openssl rand -base64 32>
+   NEXTAUTH_URL=http://localhost:3000
+   AUTH_TRUST_HOST=true
 
-- **Week 1**: Foundation & Authentication ✅
-- **Week 2**: Gmail Integration (Inbox) ✅
-- **Week 3**: Email Threads & AI Generation ✅
-- **Week 4**: Smart Placeholders ✅
-- **Week 5**: Reply Refinement & Send Functionality ✅
-- **Week 6**: Polish, Testing & Deployment (In Progress)
+   # Google OAuth
+   GOOGLE_CLIENT_ID=<your-client-id>.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=<your-client-secret>
 
-## How Smart Placeholders Work
+   # AWS Bedrock
+   AWS_REGION=us-east-1
+   AWS_ACCESS_KEY_ID=<your-access-key>
+   AWS_SECRET_ACCESS_KEY=<your-secret-key>
+   ```
 
-The smart placeholders system allows users to easily customize AI-generated email replies:
+5. **Run development server**
+   ```bash
+   npm run dev
+   ```
 
-### Placeholder Types
-- **DATE** (Blue): `[DATE:tomorrow]`, `[DATE:next Monday]`, `[DATE:December 15]`
-- **TIME** (Purple): `[TIME:2pm]`, `[TIME:3:30pm]`
-- **NAME** (Green): `[NAME:John]`, `[NAME:Sarah]`
-- **LOCATION** (Orange): `[LOCATION:conference room]`, `[LOCATION:our office]`
-
-### How It Works
-1. **Generation**: Claude generates replies with placeholders in the format `[TYPE:value]`
-2. **Parsing**: The `parseTextWithPlaceholders()` utility parses the text and identifies placeholders
-3. **Display**: Placeholders are rendered as color-coded, clickable chips
-4. **Editing**: Click any chip to edit its value inline
-5. **Resolution**: When copying to clipboard, placeholders are automatically resolved:
-   - `[DATE:tomorrow]` → "Tuesday, December 10, 2025"
-   - `[DATE:next Monday]` → "Monday, December 16, 2025"
-   - Other placeholders → their edited values
-
-### Example
-```
-Original AI reply:
-"I'll send the report by [DATE:tomorrow] and we can meet at [TIME:2pm] in [LOCATION:the office]."
-
-After clicking "Copy to Clipboard":
-"I'll send the report by Tuesday, December 10, 2025 and we can meet at 2pm in the office."
-```
-
-## How Natural Language Refinement Works
-
-The refinement system allows you to modify AI-generated replies using simple natural language instructions:
-
-### How It Works
-1. **Generate**: Click "Generate Reply" to create an initial AI-powered response
-2. **Refine**: Click "Refine Reply" to show the refinement input field
-3. **Instruct**: Enter natural language instructions like:
-   - "Make it more formal"
-   - "Add a meeting request for next week"
-   - "Make it shorter"
-   - "Add more details about the project timeline"
-   - "Change the tone to be more casual"
-4. **Apply**: The AI refines the reply while preserving all placeholder formatting
-5. **Iterate**: Continue refining until you're satisfied with the result
-
-### Example Workflow
-```
-Initial AI reply:
-"Thanks for your email. I can help with that. Let's meet [DATE:tomorrow] at [TIME:2pm]."
-
-Refinement instruction: "Make it more formal and add a location"
-
-Refined reply:
-"Thank you for reaching out. I would be happy to assist you with this matter.
-I propose we schedule a meeting on [DATE:tomorrow] at [TIME:2pm] in [LOCATION:Conference Room A]
-to discuss the details further."
-```
-
-## How Email Sending Works
-
-The email sending system integrates with Gmail API to send your AI-generated and refined replies:
-
-### Sending Process
-1. **Resolve**: All placeholders are automatically resolved to their final values
-2. **Preview**: A modal displays the complete email (to, subject, body) for review
-3. **Send**: Click "Send Email" to deliver via Gmail API
-4. **Thread**: Email is properly threaded with the original conversation
-5. **Confirm**: Success message appears and the reply is cleared
-
-### Features
-- **RFC 2822 Formatting**: Properly formatted email headers (From, To, Subject, Date, etc.)
-- **Threading**: Emails are sent as replies using Gmail's `threadId` to maintain conversation history
-- **References**: Proper `In-Reply-To` and `References` headers for email client compatibility
-- **Error Handling**: Clear error messages if sending fails
+   Open [http://localhost:3000](http://localhost:3000)
 
 ## Deployment
 
-### Docker (Local Testing)
+### Docker
 
-The application includes a multi-stage Dockerfile optimized for Next.js 16 with standalone output mode.
+Build and run with Docker:
 
-**Build and test locally:**
 ```bash
-# Build Docker image
-docker build -t writer-app:latest .
+# Build image
+docker build -t mailpal:latest .
 
 # Run container
 docker run -p 3000:3000 \
-  -e NEXTAUTH_SECRET="your-secret" \
+  -e NEXTAUTH_SECRET="..." \
   -e NEXTAUTH_URL="http://localhost:3000" \
-  -e AUTH_TRUST_HOST="true" \
   -e GOOGLE_CLIENT_ID="..." \
   -e GOOGLE_CLIENT_SECRET="..." \
-  -e AWS_REGION="us-east-1" \
   -e AWS_ACCESS_KEY_ID="..." \
   -e AWS_SECRET_ACCESS_KEY="..." \
-  writer-app:latest
-
-# Test the application
-curl http://localhost:3000
+  mailpal:latest
 ```
 
-### Railway (Production)
+### Railway
 
-The application is deployed on Railway with automatic deployments from GitHub.
+1. Connect GitHub repository to Railway
+2. Configure environment variables in dashboard
+3. Railway auto-deploys from Dockerfile
+4. Update Google OAuth redirect URI with Railway domain
 
-**Live URL:** https://writer-production-0adc.up.railway.app
+## How It Works
 
-**Features:**
-- Automatic deployments from `main` branch
-- Free HTTPS domain included
-- Environment variable management
-- Automatic Docker builds from Dockerfile
-- Zero-downtime deployments
-- Built-in logging and monitoring
+### Reply Generation Workflow
 
-**Setup Steps:**
-1. Sign up for Railway account at https://railway.app
-2. Create new project and connect your GitHub repository
-3. Railway auto-detects the Dockerfile and builds automatically
-4. Configure environment variables in Railway dashboard:
-   - `NEXTAUTH_SECRET` - Generate with `openssl rand -base64 32`
-   - `NEXTAUTH_URL` - Your Railway domain (e.g., `https://writer-production-0adc.up.railway.app`)
-   - `AUTH_TRUST_HOST` - Set to `true` (required for NextAuth v5)
-   - `GOOGLE_CLIENT_ID` - From Google Cloud Console
-   - `GOOGLE_CLIENT_SECRET` - From Google Cloud Console
-   - `AWS_REGION` - e.g., `us-east-1`
-   - `AWS_ACCESS_KEY_ID` - From AWS IAM
-   - `AWS_SECRET_ACCESS_KEY` - From AWS IAM
-5. Update Google OAuth redirect URI to include your Railway domain:
-   - Add `https://your-railway-domain.up.railway.app/api/auth/callback/google`
-6. Push to `main` branch to trigger automatic deployment
+1. User selects an email thread
+2. Application fetches complete thread history
+3. Thread context is sent to Claude AI via AWS Bedrock
+4. AI generates contextual reply with smart placeholders
+5. User can edit placeholders inline or refine the entire reply
+6. Preview modal shows final email before sending
+7. Email is sent via Gmail API with proper threading
 
-**Cost:**
-- Free tier available with $5 monthly credit
-- Pay-as-you-go pricing after free tier (~$5-15/month for low traffic)
+### Placeholder Resolution
 
-**Key Files:**
-- `Dockerfile` - Multi-stage Docker build
-- `.dockerignore` - Optimize build context
-- `next.config.ts` - Standalone output configuration
+Placeholders in format `[TYPE:value]` are:
+- Displayed as interactive, color-coded chips
+- Editable through click-to-edit interface
+- Automatically resolved when copying or sending:
+  - `[DATE:tomorrow]` → "Tuesday, December 15, 2024"
+  - `[TIME:2pm]` → "2pm"
+  - `[NAME:John]` → "John"
+  - `[LOCATION:office]` → "office"
 
-## Resources
+## Development Timeline
 
-- [Next.js Documentation](https://nextjs.org/docs)
-- [NextAuth.js v5 Documentation](https://authjs.dev/)
-- [Gmail API Documentation](https://developers.google.com/gmail/api)
-- [AWS Bedrock Documentation](https://docs.aws.amazon.com/bedrock/)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- **Week 1**: Authentication and project setup
+- **Week 2**: Gmail API integration and inbox view
+- **Week 3**: Email thread view and AI reply generation
+- **Week 4**: Smart placeholder system
+- **Week 5**: Reply refinement and email sending
+- **Week 6**: Testing, optimization, and deployment
+
+## Security Considerations
+
+- OAuth 2.0 for secure Gmail access
+- Environment variables for sensitive credentials
+- HTTPS required for production
+- Middleware-based route protection
+- Security headers configuration
+- Input sanitization for AI prompts
 
 ## Troubleshooting
 
@@ -390,16 +244,6 @@ Normal for development. Click "Advanced" → "Go to [app name] (unsafe)" to proc
 - Check that the Gmail API is enabled in your Google Cloud Console
 - Ensure the user has granted `gmail.send` permission during OAuth flow
 - If getting "insufficient permissions", re-authenticate the user
-
-### Port 3000 Already in Use
-Kill the existing process:
-```bash
-lsof -ti:3000 | xargs kill -9
-```
-or
-```bash
-npm run dev -- -p 3001  # Use a different port
-```
 
 ## License
 
