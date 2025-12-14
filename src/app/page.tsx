@@ -14,6 +14,8 @@ export default function Home() {
               width={96}
               height={96}
               className="rounded-2xl"
+              priority
+              unoptimized
             />
           </div>
         </div>
