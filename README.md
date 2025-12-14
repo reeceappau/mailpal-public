@@ -1,6 +1,8 @@
-# AI-Powered Email Client
+# MailPal
 
-A web application that integrates Gmail API and AWS Bedrock (Claude) to provide AI-generated email replies with interactive placeholders and natural language refinements.
+**AI-Powered Email Assistant**
+
+MailPal is a smart email client that integrates Gmail API and AWS Bedrock (Claude) to provide AI-generated email replies with interactive placeholders and natural language refinements.
 
 ## Tech Stack
 

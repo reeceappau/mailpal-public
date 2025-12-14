@@ -10,7 +10,7 @@ export default function LoginPage() {
             <Mail className="h-8 w-8 text-white" />
           </div>
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-gray-900">
-            AI Email Client
+            MailPal
           </h2>
           <p className="mt-2 text-sm text-gray-600">
             Sign in with Google to get started

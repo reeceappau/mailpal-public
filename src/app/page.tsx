@@ -12,7 +12,7 @@ export default function Home() {
         </div>
 
         <h1 className="mb-4 text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-          AI-Powered Email Assistant
+          MailPal
         </h1>
         <p className="mb-12 text-xl text-gray-600">
           Let AI help you craft perfect email replies in seconds with smart

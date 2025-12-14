@@ -19,7 +19,7 @@ export default async function InboxPage() {
               <Mail className="h-6 w-6 text-white" />
             </div>
             <h1 className="text-xl font-semibold text-gray-900">
-              AI Email Client
+              MailPal
             </h1>
           </div>
           <div className="flex items-center gap-4">
