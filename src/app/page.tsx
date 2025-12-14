@@ -1,13 +1,20 @@
 import Link from "next/link";
-import { Mail, Sparkles, Edit3, Send } from "lucide-react";
+import Image from "next/image";
+import { Sparkles, Edit3, Send } from "lucide-react";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
       <main className="mx-auto max-w-5xl px-6 py-12 text-center">
         <div className="mb-8 flex justify-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 shadow-lg">
-            <Mail className="h-10 w-10 text-white" />
+          <div className="flex h-24 w-24 items-center justify-center rounded-2xl shadow-lg">
+            <Image
+              src="/logo.png"
+              alt="MailPal Logo"
+              width={96}
+              height={96}
+              className="rounded-2xl"
+            />
           </div>
         </div>
 
